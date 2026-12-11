@@ -1,0 +1,68 @@
+<UserControl x:Class="Nigat.Panels.MacrosPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource NigatPrimaryFont}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+            <TextBlock DockPanel.Dock="Left"
+                       Text="Developer Workspace Macros"
+                       FontSize="12.5"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource NigatAccentGoldBrush}"
+                       VerticalAlignment="Center" />
+
+            <Button DockPanel.Dock="Right"
+                    Click="OnToggleAddClick"
+                    Content="+ Add Macro"
+                    Style="{StaticResource NigatNotchButtonStyle}"
+                    Foreground="{StaticResource NigatAccentGoldBrush}"
+                    Padding="9,3.5" />
+        </DockPanel>
+
+        <!-- Collapsible Inline Add Macro Row -->
+        <Border x:Name="AddMacroBox"
+                Grid.Row="1"
+                Visibility="Collapsed"
+                Background="{StaticResource NigatCardBackgroundBrush}"
+                BorderBrush="{StaticResource NigatCardBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="8"
+                Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="6" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="MacroLabelInput" Grid.Column="0" Style="{StaticResource NigatTextBoxStyle}" Height="28" ToolTip="Button Label" Text="My Repo" />
+                <TextBox x:Name="MacroCmdInput" Grid.Column="2" Style="{StaticResource NigatTextBoxStyle}" Height="28" ToolTip="Executable, Folder, or URL" Text="code" />
+                <TextBox x:Name="MacroArgsInput" Grid.Column="4" Style="{StaticResource NigatTextBoxStyle}" Height="28" ToolTip="Arguments" Text="." />
+                <Button Grid.Column="6" Click="OnSaveMacroClick" Content="Save" Style="{StaticResource NigatNotchButtonStyle}" Foreground="{StaticResource NigatStatusSuccessBrush}" Padding="10,4" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="MacrosHost" />
+        </ScrollViewer>
+
+        <TextBlock x:Name="MacroStatusText"
+                   Grid.Row="3"
+                   Margin="0,6,0,0"
+                   FontSize="10.5"
+                   Foreground="{StaticResource NigatTextMutedBrush}"
+                   Text="One-click shortcuts also exposed safely to Phone Remote." />
+    </Grid>
+</UserControl>

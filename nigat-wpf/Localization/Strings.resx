@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName">
+    <value>Nigat</value>
+  </data>
+  <data name="LanguageName">
+    <value>English</value>
+  </data>
+  <data name="LanguageToggleLabel">
+    <value>አማርኛ</value>
+  </data>
+  <data name="EthiopianEraSuffix">
+    <value>E.C.</value>
+  </data>
+  <data name="GregorianPrefix">
+    <value>Gregorian</value>
+  </data>
+  <data name="TimeMode24h">
+    <value>24h</value>
+  </data>
+  <data name="TimeMode12h">
+    <value>12h</value>
+  </data>
+  <data name="TimeModeEthiopian">
+    <value>ET Time</value>
+  </data>
+  <data name="UpcomingHolidayLabel">
+    <value>Next holiday</value>
+  </data>
+  <data name="InDaysLabel">
+    <value>in {0} d</value>
+  </data>
+  <data name="TodayLabel">
+    <value>Today</value>
+  </data>
+  <data name="UnverifiedDateTag">
+    <value>unverified</value>
+  </data>
+  <data name="HoverHint">
+    <value>Hover away to collapse · Click outside passes through</value>
+  </data>
+  <data name="NavHome">
+    <value>Home</value>
+  </data>
+  <data name="NavTimers">
+    <value>Timers</value>
+  </data>
+  <data name="NavNotes">
+    <value>Notes</value>
+  </data>
+  <data name="PomodoroLabel">
+    <value>Pomodoro</value>
+  </data>
+  <data name="CountdownLabel">
+    <value>Countdown</value>
+  </data>
+  <data name="StopwatchLabel">
+    <value>Stopwatch</value>
+  </data>
+  <data name="FocusLabel">
+    <value>Focus</value>
+  </data>
+  <data name="BreakLabel">
+    <value>Break</value>
+  </data>
+  <data name="TaskPlaceholder">
+    <value>Task name (optional)</value>
+  </data>
+  <data name="StartLabel">
+    <value>Start</value>
+  </data>
+  <data name="PauseLabel">
+    <value>Pause</value>
+  </data>
+  <data name="ResetLabel">
+    <value>Reset</value>
+  </data>
+  <data name="TimerDoneLabel">
+    <value>Time is up</value>
+  </data>
+  <data name="TimerIdleLabel">
+    <value>No timer running</value>
+  </data>
+  <data name="MusicPhasePlaceholder">
+    <value>Music controls arrive in Phase 5</value>
+  </data>
+  <data name="NotesPlaceholder">
+    <value>Type quick notes in Amharic or English…</value>
+  </data>
+  <data name="SavedLabel">
+    <value>Saved locally</value>
+  </data>
+  <data name="SavingLabel">
+    <value>Saving…</value>
+  </data>
+  <data name="CopyLabel">
+    <value>Copy</value>
+  </data>
+  <data name="ClearLabel">
+    <value>Clear</value>
+  </data>
+  <data name="DockTimers">
+    <value>Timers</value>
+  </data>
+  <data name="NavMusic">
+    <value>Now Playing</value>
+  </data>
+  <data name="DockMusic">
+    <value>Music</value>
+  </data>
+  <data name="NavPower">
+    <value>Power &amp; Battery</value>
+  </data>
+  <data name="DockPower">
+    <value>Power</value>
+  </data>
+  <data name="PrevTrackLabel">
+    <value>Prev</value>
+  </data>
+  <data name="NextTrackLabel">
+    <value>Next</value>
+  </data>
+  <data name="PlayLabel">
+    <value>Play</value>
+  </data>
+  <data name="PlayingLabel">
+    <value>Playing</value>
+  </data>
+  <data name="PausedLabel">
+    <value>Paused</value>
+  </data>
+  <data name="NothingPlayingLabel">
+    <value>Nothing playing</value>
+  </data>
+  <data name="StartMediaHint">
+    <value>Play music or video in any app</value>
+  </data>
+  <data name="UnknownTrackLabel">
+    <value>Unknown Track</value>
+  </data>
+  <data name="AcPowerNoBattery">
+    <value>AC Power · No Battery</value>
+  </data>
+  <data name="ChargingLabel">
+    <value>Charging</value>
+  </data>
+  <data name="PluggedInLabel">
+    <value>Plugged in</value>
+  </data>
+  <data name="OnBatteryLabel">
+    <value>On battery</value>
+  </data>
+  <data name="CriticalBatteryLabel">
+    <value>Critical battery</value>
+  </data>
+  <data name="PowerCutAlertLabel">
+    <value>Power-cut alert (AC → Battery)</value>
+  </data>
+  <data name="EnabledLabel">
+    <value>Enabled</value>
+  </data>
+  <data name="DisabledLabel">
+    <value>Disabled</value>
+  </data>
+  <data name="WarnAtLabel">
+    <value>Warn at</value>
+  </data>
+  <data name="CritAtLabel">
+    <value>Crit at</value>
+  </data>
+  <data name="EstimatingTimeLabel">
+    <value>Estimating time…</value>
+  </data>
+  <data name="LeftLabel">
+    <value>left</value>
+  </data>
+  <data name="PowerCutAlertMessage">
+    <value>Power cut · On battery ({0}%)</value>
+  </data>
+  <data name="LowBatteryMessage">
+    <value>Low battery ({0}%)</value>
+  </data>
+  <data name="CriticalBatteryMessage">
+    <value>Critical battery ({0}%)</value>
+  </data>
+  <data name="MutedLabel">
+    <value>Muted</value>
+  </data>
+  <data name="TrayToggleNotch">
+    <value>Toggle Notch</value>
+  </data>
+  <data name="TrayPause">
+    <value>Pause Notch</value>
+  </data>
+  <data name="TrayResume">
+    <value>Resume Notch</value>
+  </data>
+  <data name="TraySettings">
+    <value>Settings…</value>
+  </data>
+  <data name="TrayStartWithWindows">
+    <value>Start with Windows</value>
+  </data>
+  <data name="TrayQuit">
+    <value>Quit</value>
+  </data>
+  <data name="TrayTooltip">
+    <value>Nigat — Desktop Notch</value>
+  </data>
+  <data name="TrayTooltipPaused">
+    <value>Nigat — Paused</value>
+  </data>
+  <data name="SettingsTitle">
+    <value>Nigat Settings</value>
+  </data>
+  <data name="SettingsSubtitle">
+    <value>Configure language, Ethiopian calendar, panels, monitor, and global hotkey.</value>
+  </data>
+  <data name="SettingsGeneralSection">
+    <value>Language &amp; Calendar</value>
+  </data>
+  <data name="SettingsLanguageLabel">
+    <value>Language</value>
+  </data>
+  <data name="SettingsPrimaryCalendarLabel">
+    <value>Primary calendar</value>
+  </data>
+  <data name="CalendarEthiopianOption">
+    <value>Ethiopian Calendar</value>
+  </data>
+  <data name="CalendarGregorianOption">
+    <value>Gregorian Calendar</value>
+  </data>
+  <data name="SettingsTimeModeLabel">
+    <value>Clock mode</value>
+  </data>
+  <data name="SettingsPanelsSection">
+    <value>Panels &amp; Dock Order</value>
+  </data>
+  <data name="MoveUpLabel">
+    <value>Up</value>
+  </data>
+  <data name="MoveDownLabel">
+    <value>Down</value>
+  </data>
+  <data name="SettingsDisplayBehaviorSection">
+    <value>Display, Hover &amp; Startup</value>
+  </data>
+  <data name="SettingsMonitorLabel">
+    <value>Target monitor</value>
+  </data>
+  <data name="MonitorPrimaryAuto">
+    <value>Primary Monitor (Auto)</value>
+  </data>
+  <data name="SettingsHoverDelayLabel">
+    <value>Hover collapse delay</value>
+  </data>
+  <data name="SettingsHotkeyLabel">
+    <value>Global toggle hotkey</value>
+  </data>
+  <data name="HotkeyRegisteredStatus">
+    <value>Registered and ready</value>
+  </data>
+  <data name="HotkeyUnavailableStatus">
+    <value>Invalid format or already in use by another app</value>
+  </data>
+  <data name="SettingsPowerSection">
+    <value>Power &amp; Battery Alerts</value>
+  </data>
+  <data name="SettingsLowPercentLabel">
+    <value>Low battery alert (%)</value>
+  </data>
+  <data name="SettingsCriticalPercentLabel">
+    <value>Critical battery alert (%)</value>
+  </data>
+  <data name="SettingsLicenseSection">
+    <value>Trial &amp; License</value>
+  </data>
+  <data name="SettingsLicensePlaceholder">
+    <value>Optional license key (NIGAT-XXXX-…)</value>
+  </data>
+  <data name="RunSetupWizardLabel">
+    <value>Run First-Launch Setup…</value>
+  </data>
+  <data name="SaveLabel">
+    <value>Save</value>
+  </data>
+  <data name="CancelLabel">
+    <value>Cancel</value>
+  </data>
+  <data name="SetupTitle">
+    <value>Welcome to Nigat (ንጋት)</value>
+  </data>
+  <data name="SetupSubtitle">
+    <value>Pick your defaults in seconds. You can adjust everything later from the system tray.</value>
+  </data>
+  <data name="SetupPanelsHint">
+    <value>Choose which panels appear in the notch dock:</value>
+  </data>
+  <data name="SetupFinishLabel">
+    <value>Start Using Nigat</value>
+  </data>
+  <data name="TrialDaysLeftLabel">
+    <value>Trial · {0}d left</value>
+  </data>
+  <data name="TrialLastDayLabel">
+    <value>Trial · Last day</value>
+  </data>
+  <data name="TrayTrialStatus">
+    <value>Trial: {0} days left</value>
+  </data>
+  <data name="TrayLicensedStatus">
+    <value>Licensed · {0}</value>
+  </data>
+  <data name="TrayExpiredStatus">
+    <value>Trial expired — Activate</value>
+  </data>
+  <data name="TrialReminderBanner">
+    <value>Trial ends in {0}d</value>
+  </data>
+  <data name="LicensedBadge">
+    <value>Licensed</value>
+  </data>
+  <data name="TrialExpiredTitle">
+    <value>7-Day Trial Ended</value>
+  </data>
+  <data name="TrialExpiredUsage">
+    <value>{0} of 7 trial days used</value>
+  </data>
+  <data name="TrialClockTamperedNote">
+    <value>System clock rollback detected — trial expired.</value>
+  </data>
+  <data name="PurchaseInstructions">
+    <value>Pay {0} via Telebirr, CBE Birr, or Bank Transfer and send your receipt to {1} to receive a key.</value>
+  </data>
+  <data name="PasteLicenseKeyHint">
+    <value>Paste license key (NIGAT-XXXX-…)</value>
+  </data>
+  <data name="ActivateLabel">
+    <value>Activate</value>
+  </data>
+  <data name="ExportDataLabel">
+    <value>Export my data</value>
+  </data>
+  <data name="ExportShortLabel">
+    <value>Export</value>
+  </data>
+  <data name="ExportSuccessLabel">
+    <value>Exported notes to {0}</value>
+  </data>
+  <data name="LicenseActivatedMessage">
+    <value>Activated for {0} ({1})</value>
+  </data>
+  <data name="LicenseInvalidChecksum">
+    <value>Key typo detected (invalid checksum). Please check your paste.</value>
+  </data>
+  <data name="LicenseInvalidSignature">
+    <value>Invalid license key signature.</value>
+  </data>
+  <data name="LicenseInvalidFormat">
+    <value>Unrecognized license key format.</value>
+  </data>
+  <data name="LicenseRevokedMessage">
+    <value>This license key has been revoked.</value>
+  </data>
+  <data name="DeactivateLabel">
+    <value>Remove Key</value>
+  </data>
+  <data name="NavStats">
+    <value>Stats</value>
+  </data>
+  <data name="NavSounds">
+    <value>Sounds</value>
+  </data>
+  <data name="NavVolume">
+    <value>Volume</value>
+  </data>
+  <data name="NavCalendar">
+    <value>Calendar</value>
+  </data>
+  <data name="NavClipboard">
+    <value>Clipboard</value>
+  </data>
+  <data name="NavDownloads">
+    <value>Downloads</value>
+  </data>
+  <data name="NavControls">
+    <value>Quick controls</value>
+  </data>
+  <data name="NavShelf">
+    <value>Shelf</value>
+  </data>
+  <data name="NavConverter">
+    <value>Converter</value>
+  </data>
+  <data name="NavScreenTime">
+    <value>Screen time</value>
+  </data>
+  <data name="NavWeather">
+    <value>Weather</value>
+  </data>
+  <data name="NavLinks">
+    <value>Links</value>
+  </data>
+  <data name="NavEmoji">
+    <value>Emoji</value>
+  </data>
+  <data name="NavColor">
+    <value>Color</value>
+  </data>
+  <data name="NavMessage">
+    <value>Message</value>
+  </data>
+  <data name="NavSnippets">
+    <value>Snippets</value>
+  </data>
+  <data name="NavScratchpad">
+    <value>Scratchpad</value>
+  </data>
+  <data name="SettingsThemeLabel">
+    <value>Nigat theme</value>
+  </data>
+  <data name="PanelRemoteTitle">
+    <value>Phone Remote</value>
+  </data>
+  <data name="PanelPortsTitle">
+    <value>Port Watcher</value>
+  </data>
+  <data name="PanelDevToolsTitle">
+    <value>Dev Micro-Tools</value>
+  </data>
+  <data name="PanelMacrosTitle">
+    <value>Dev Macros</value>
+  </data>
+  <data name="PanelLicenseTitle">
+    <value>Subscription &amp; Trial</value>
+  </data>
+</root>

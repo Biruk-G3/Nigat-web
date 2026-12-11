@@ -1,0 +1,6 @@
+{
+  "name": "Nigat (ንጋት) — Windows Notch Workbench",
+  "description": "Phase 1 skeleton, Win32 notch simulator, and .NET 8 WPF codebase for Nigat (ንጋት), the Windows desktop notch for Ethiopian developers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

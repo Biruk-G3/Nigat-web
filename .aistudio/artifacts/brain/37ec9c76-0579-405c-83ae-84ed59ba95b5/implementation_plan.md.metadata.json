@@ -1,0 +1,6 @@
+{
+  "summary":  "Phased implementation plan covering Phase 1 (Zero-Login Trial, Freemium Gating, and Firebase Admin Subscription Dashboard), Phase 2 (QR-Code Wi-Fi Phone Remote with mobile touch UI), and Phase 3 (Developer Power-Pack: Localhost Port Watcher, Offline Dev Micro-Tools, Screen-Share Privacy Shield, and Workspace Macros) across Nigat WPF and the Web Companion.",
+  "updatedAt":  "2026-12-11T07:14:20.569932253Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

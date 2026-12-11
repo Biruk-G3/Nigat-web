@@ -1,0 +1,87 @@
+<UserControl x:Class="Nigat.Panels.MessagePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Nigat.Localization"
+             FontFamily="{StaticResource NigatPrimaryFont}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <TextBlock Text="{Binding [NavMessage], Source={x:Static loc:LocalizationService.Instance}}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource NigatAccentGoldBrush}" />
+            <CheckBox x:Name="PinToNotchCheck"
+                      DockPanel.Dock="Right"
+                      Content="Show on collapsed notch pill"
+                      Foreground="{StaticResource NigatTextPrimaryBrush}"
+                      VerticalAlignment="Center"
+                      Checked="OnBannerOptionChanged"
+                      Unchecked="OnBannerOptionChanged" />
+        </DockPanel>
+
+        <Border Grid.Row="2" Style="{StaticResource NigatGlassCardStyle}" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="NOTCH PILL MESSAGE TEXT" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource NigatTextMutedBrush}" Margin="0,0,0,4" />
+                    <TextBox x:Name="BannerInput" Style="{StaticResource NigatTextBoxStyle}" Height="34" FontSize="13" TextChanged="OnBannerOptionChanged" />
+                </StackPanel>
+
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="ACCENT COLOR" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource NigatTextMutedBrush}" Margin="0,0,0,6" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Click="OnPickGold" Content="Gold" Style="{StaticResource NigatNotchButtonStyle}" Foreground="#FFB020" Margin="0,0,6,0" />
+                            <Button Click="OnPickMint" Content="Mint" Style="{StaticResource NigatNotchButtonStyle}" Foreground="#4ADE80" Margin="0,0,6,0" />
+                            <Button Click="OnPickSky" Content="Sky" Style="{StaticResource NigatNotchButtonStyle}" Foreground="#38BDF8" Margin="0,0,6,0" />
+                            <Button Click="OnPickRose" Content="Rose" Style="{StaticResource NigatNotchButtonStyle}" Foreground="#FB7185" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="PRESETS" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource NigatTextMutedBrush}" Margin="0,0,0,6" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button Click="OnPresetShip" Content="Ship It" Style="{StaticResource NigatNotchButtonStyle}" Margin="0,0,6,0" />
+                            <Button Click="OnPresetDeepWork" Content="Deep Work" Style="{StaticResource NigatNotchButtonStyle}" Margin="0,0,6,0" />
+                            <Button Click="OnPresetMeeting" Content="In Meeting" Style="{StaticResource NigatNotchButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Preview Notch Pill -->
+                <Border Grid.Row="4"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Background="#0A0B0E"
+                        BorderBrush="#24FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="18,8">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="PreviewDot" Width="7" Height="7" Fill="#FFB020" Margin="0,0,8,0" />
+                        <TextBlock x:Name="PreviewText" FontSize="12" FontWeight="SemiBold" Foreground="#FFB020" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

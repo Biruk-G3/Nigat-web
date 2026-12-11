@@ -1,0 +1,605 @@
+<Window x:Class="Nigat.Settings.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:Nigat.Localization"
+        Title="{Binding [SettingsTitle], Source={x:Static loc:LocalizationService.Instance}}"
+        Width="820"
+        Height="590"
+        MinWidth="720"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResizeWithGrip"
+        Icon="pack://application:,,,/Assets/app.ico"
+        FontFamily="{StaticResource NigatPrimaryFont}"
+        Background="{StaticResource NigatPillBackgroundBrush}"
+        Foreground="{StaticResource NigatTextPrimaryBrush}"
+        PreviewKeyDown="OnWindowPreviewKeyDown">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Sleek Obsidian Top Header -->
+        <Border Grid.Row="0"
+                Background="{StaticResource NigatDockBackgroundBrush}"
+                BorderBrush="{StaticResource NigatCardBorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="20,14">
+            <DockPanel LastChildFill="True">
+                <Border DockPanel.Dock="Left"
+                        Width="38"
+                        Height="38"
+                        CornerRadius="10"
+                        Background="{StaticResource NigatHeaderPillBrush}"
+                        BorderBrush="{StaticResource NigatCardBorderBrush}"
+                        BorderThickness="1"
+                        Margin="0,0,14,0"
+                        VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Assets/app.png"
+                           Width="24"
+                           Height="24"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center" />
+                </Border>
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Border Background="{StaticResource NigatHeaderPillBrush}"
+                            BorderBrush="{StaticResource NigatCardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="10,5"
+                            Margin="0,0,8,0">
+                        <TextBlock x:Name="HeaderTierBadge"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatAccentGoldBrush}"
+                                   Text="Pro Trial" />
+                    </Border>
+                    <Border Background="{StaticResource NigatCardBackgroundBrush}"
+                            BorderBrush="{StaticResource NigatCardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="10,5">
+                        <TextBlock x:Name="HeaderDeviceIdText"
+                                   FontSize="11"
+                                   FontFamily="Consolas"
+                                   Foreground="{StaticResource NigatTextMutedBrush}"
+                                   Text="ID: ..." />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [SettingsTitle], Source={x:Static loc:LocalizationService.Instance}}"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                    <TextBlock Text="{Binding [SettingsSubtitle], Source={x:Static loc:LocalizationService.Instance}}"
+                               FontSize="11.5"
+                               Foreground="{StaticResource NigatTextMutedBrush}"
+                               Margin="0,2,0,0"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Main Studio Body: Left Rail + Content Pages -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="204" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Navigation Rail -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource NigatDockBackgroundBrush}"
+                    BorderBrush="{StaticResource NigatCardBorderBrush}"
+                    BorderThickness="0,0,1,0"
+                    Padding="12,16">
+                <DockPanel LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="WORKSPACE"
+                                   FontSize="10"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatTextMutedBrush}"
+                                   Margin="12,0,0,8" />
+                        <Button x:Name="TabGeneralButton"
+                                Style="{StaticResource NigatSettingsTabButtonStyle}"
+                                Tag="active"
+                                Margin="0,0,0,4"
+                                Content="{Binding [SettingsGeneralSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                Click="OnTabButtonClick" />
+                        <Button x:Name="TabPanelsButton"
+                                Style="{StaticResource NigatSettingsTabButtonStyle}"
+                                Margin="0,0,0,4"
+                                Content="{Binding [SettingsPanelsSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                Click="OnTabButtonClick" />
+                        <Button x:Name="TabBehaviorButton"
+                                Style="{StaticResource NigatSettingsTabButtonStyle}"
+                                Margin="0,0,0,4"
+                                Content="{Binding [SettingsDisplayBehaviorSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                Click="OnTabButtonClick" />
+                        <Button x:Name="TabPowerButton"
+                                Style="{StaticResource NigatSettingsTabButtonStyle}"
+                                Margin="0,0,0,4"
+                                Content="{Binding [SettingsPowerSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                Click="OnTabButtonClick" />
+                        <Button x:Name="TabLicenseButton"
+                                Style="{StaticResource NigatSettingsTabButtonStyle}"
+                                Content="{Binding [SettingsLicenseSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                Click="OnTabButtonClick" />
+                    </StackPanel>
+
+                    <Border DockPanel.Dock="Bottom"
+                            Background="{StaticResource NigatCardBackgroundBrush}"
+                            BorderBrush="{StaticResource NigatCardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="11,9">
+                        <StackPanel>
+                            <TextBlock Text="Nigat · ንጋት"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                            <TextBlock Text="Theme changes preview live on your notch."
+                                       FontSize="10.5"
+                                       Foreground="{StaticResource NigatTextMutedBrush}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- Right Content Scroll Area -->
+            <ScrollViewer Grid.Column="1"
+                          VerticalScrollBarVisibility="Auto"
+                          Padding="22,18">
+                <Grid>
+                    <!-- PAGE 1: GENERAL & THEME -->
+                    <StackPanel x:Name="PageGeneral" Visibility="Visible">
+                        <TextBlock Text="{Binding [SettingsGeneralSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatTextPrimaryBrush}"
+                                   Margin="0,0,0,12" />
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [SettingsLanguageLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource NigatTextPrimaryBrush}"
+                                           Margin="0,0,0,8" />
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Button x:Name="LangEnglishButton"
+                                            Grid.Column="0"
+                                            Style="{StaticResource NigatSecondaryButtonStyle}"
+                                            Padding="12,10"
+                                            Click="OnLanguageCardClick">
+                                        <StackPanel>
+                                            <TextBlock Text="English"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                                            <TextBlock Text="Latin UI · EN labels"
+                                                       FontSize="10.5"
+                                                       Foreground="{StaticResource NigatTextMutedBrush}"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button x:Name="LangAmharicButton"
+                                            Grid.Column="2"
+                                            Style="{StaticResource NigatSecondaryButtonStyle}"
+                                            Padding="12,10"
+                                            Click="OnLanguageCardClick">
+                                        <StackPanel>
+                                            <TextBlock Text="አማርኛ (Amharic)"
+                                                       FontFamily="{StaticResource NigatEthiopicFont}"
+                                                       FontSize="13"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                                            <TextBlock Text="የኢትዮጵያ በይነገጽ"
+                                                       FontFamily="{StaticResource NigatEthiopicFont}"
+                                                       FontSize="10.5"
+                                                       Foreground="{StaticResource NigatTextMutedBrush}"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding [SettingsPrimaryCalendarLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource NigatTextMutedBrush}"
+                                                   Margin="0,0,0,6" />
+                                        <ComboBox x:Name="CalendarCombo"
+                                                  Style="{StaticResource NigatComboBoxStyle}"
+                                                  Height="34"
+                                                  FontSize="12">
+                                            <ComboBoxItem Tag="ethiopian"
+                                                          Content="{Binding [CalendarEthiopianOption], Source={x:Static loc:LocalizationService.Instance}}" />
+                                            <ComboBoxItem Tag="gregorian"
+                                                          Content="{Binding [CalendarGregorianOption], Source={x:Static loc:LocalizationService.Instance}}" />
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{Binding [SettingsTimeModeLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource NigatTextMutedBrush}"
+                                                   Margin="0,0,0,6" />
+                                        <ComboBox x:Name="TimeModeCombo"
+                                                  Style="{StaticResource NigatComboBoxStyle}"
+                                                  Height="34"
+                                                  FontSize="12">
+                                            <ComboBoxItem Tag="EthiopianTime"
+                                                          Content="{Binding [TimeModeEthiopian], Source={x:Static loc:LocalizationService.Instance}}" />
+                                            <ComboBoxItem Tag="Standard24h"
+                                                          Content="{Binding [TimeMode24h], Source={x:Static loc:LocalizationService.Instance}}" />
+                                            <ComboBoxItem Tag="Standard12h"
+                                                          Content="{Binding [TimeMode12h], Source={x:Static loc:LocalizationService.Instance}}" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock DockPanel.Dock="Left"
+                                               Text="{Binding [SettingsThemeLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                                    <TextBlock x:Name="ActiveThemeNameText"
+                                               DockPanel.Dock="Right"
+                                               FontSize="11.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource NigatAccentGoldBrush}"
+                                               Text="Obsidian Gold" />
+                                </DockPanel>
+                                <WrapPanel x:Name="ThemeSwatchesHost" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- PAGE 2: PANELS & DOCK ORDER -->
+                    <StackPanel x:Name="PagePanels" Visibility="Collapsed">
+                        <DockPanel Margin="0,0,0,12">
+                            <StackPanel DockPanel.Dock="Left">
+                                <TextBlock Text="{Binding [SettingsPanelsSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                                <TextBlock x:Name="EnabledPanelsCountText"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource NigatTextMutedBrush}"
+                                           Margin="0,2,0,0" />
+                            </StackPanel>
+
+                            <StackPanel DockPanel.Dock="Right"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center">
+                                <Button Style="{StaticResource NigatSecondaryButtonStyle}"
+                                        Padding="10,5"
+                                        FontSize="11"
+                                        Margin="0,0,6,0"
+                                        Content="Enable All"
+                                        Click="OnEnableAllPanelsClick" />
+                                <Button Style="{StaticResource NigatSecondaryButtonStyle}"
+                                        Padding="10,5"
+                                        FontSize="11"
+                                        Content="Core Only"
+                                        Click="OnCoreOnlyPanelsClick" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Drag rows up or down (⋮⋮) or use Up/Down — both the Home screen grid and bottom dock follow this exact order."
+                                           FontSize="10.5"
+                                           Foreground="{StaticResource NigatTextMutedBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="4,0,4,8" />
+                                <StackPanel x:Name="PanelsListHost" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- PAGE 3: BEHAVIOR & HOTKEY -->
+                    <StackPanel x:Name="PageBehavior" Visibility="Collapsed">
+                        <TextBlock Text="{Binding [SettingsDisplayBehaviorSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatTextPrimaryBrush}"
+                                   Margin="0,0,0,12" />
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [SettingsMonitorLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource NigatTextMutedBrush}"
+                                           Margin="0,0,0,6" />
+                                <ComboBox x:Name="MonitorCombo"
+                                          Style="{StaticResource NigatComboBoxStyle}"
+                                          Height="34"
+                                          FontSize="12"
+                                          Margin="0,0,0,16" />
+
+                                <DockPanel Margin="0,0,0,6">
+                                    <TextBlock DockPanel.Dock="Left"
+                                               Text="{Binding [SettingsHoverDelayLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                               FontSize="11.5"
+                                               Foreground="{StaticResource NigatTextMutedBrush}"
+                                               VerticalAlignment="Center" />
+                                    <Border DockPanel.Dock="Right"
+                                            Background="{StaticResource NigatHeaderPillBrush}"
+                                            BorderBrush="{StaticResource NigatCardBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="6"
+                                            Padding="8,2">
+                                        <TextBlock x:Name="HoverDelayValueText"
+                                                   FontSize="11"
+                                                   FontFamily="Consolas"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource NigatAccentGoldBrush}" />
+                                    </Border>
+                                </DockPanel>
+
+                                <Slider x:Name="HoverDelaySlider"
+                                        Style="{StaticResource NigatDarkSliderStyle}"
+                                        Minimum="100"
+                                        Maximum="1000"
+                                        TickFrequency="25"
+                                        IsSnapToTickEnabled="False"
+                                        ValueChanged="OnHoverDelayChanged" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [SettingsHotkeyLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource NigatTextMutedBrush}"
+                                           Margin="0,0,0,6" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="HotkeyBox"
+                                             Grid.Column="0"
+                                             Style="{StaticResource NigatTextBoxStyle}"
+                                             Height="34"
+                                             FontFamily="Consolas"
+                                             PreviewKeyDown="OnHotkeyBoxPreviewKeyDown"
+                                             TextChanged="OnHotkeyBoxTextChanged" />
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource NigatSecondaryButtonStyle}"
+                                            Margin="8,0,0,0"
+                                            Height="34"
+                                            Padding="14,0"
+                                            Content="{Binding [ResetLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                            Click="OnResetHotkeyClick" />
+                                </Grid>
+                                <TextBlock x:Name="HotkeyStatusText"
+                                           FontSize="11"
+                                           Margin="0,6,0,14" />
+
+                                <Border Background="{StaticResource NigatHeaderPillBrush}"
+                                        BorderBrush="{StaticResource NigatCardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="9"
+                                        Padding="12,10">
+                                    <CheckBox x:Name="StartupCheckBox"
+                                              Style="{StaticResource NigatDarkCheckBoxStyle}"
+                                              Content="{Binding [TrayStartWithWindows], Source={x:Static loc:LocalizationService.Instance}}" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- PAGE 4: POWER & BATTERY -->
+                    <StackPanel x:Name="PagePower" Visibility="Collapsed">
+                        <TextBlock Text="{Binding [SettingsPowerSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatTextPrimaryBrush}"
+                                   Margin="0,0,0,12" />
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}">
+                            <StackPanel>
+                                <Border Background="{StaticResource NigatHeaderPillBrush}"
+                                        BorderBrush="{StaticResource NigatCardBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="9"
+                                        Padding="12,10"
+                                        Margin="0,0,0,16">
+                                    <CheckBox x:Name="PowerCutCheckBox"
+                                              Style="{StaticResource NigatDarkCheckBoxStyle}"
+                                              Content="{Binding [PowerCutAlertLabel], Source={x:Static loc:LocalizationService.Instance}}" />
+                                </Border>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="14" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding [SettingsLowPercentLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource NigatTextMutedBrush}"
+                                                   Margin="0,0,0,6" />
+                                        <ComboBox x:Name="LowBatteryCombo"
+                                                  Style="{StaticResource NigatComboBoxStyle}"
+                                                  Height="34"
+                                                  FontSize="12" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{Binding [SettingsCriticalPercentLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                                   FontSize="11.5"
+                                                   Foreground="{StaticResource NigatTextMutedBrush}"
+                                                   Margin="0,0,0,6" />
+                                        <ComboBox x:Name="CriticalBatteryCombo"
+                                                  Style="{StaticResource NigatComboBoxStyle}"
+                                                  Height="34"
+                                                  FontSize="12" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- PAGE 5: LICENSE & DATA EXPORT -->
+                    <StackPanel x:Name="PageLicense" Visibility="Collapsed">
+                        <TextBlock Text="{Binding [SettingsLicenseSection], Source={x:Static loc:LocalizationService.Instance}}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatTextPrimaryBrush}"
+                                   Margin="0,0,0,12" />
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock x:Name="LicenseStatusText"
+                                           FontSize="13.5"
+                                           FontWeight="SemiBold"
+                                           Margin="0,0,0,4" />
+                                <TextBlock x:Name="LicenseInstructionsText"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource NigatTextMutedBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,12" />
+
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="LicenseKeyBox"
+                                             Grid.Column="0"
+                                             Style="{StaticResource NigatTextBoxStyle}"
+                                             Height="34"
+                                             FontFamily="Consolas" />
+                                    <Button x:Name="ActivateLicenseButton"
+                                            Grid.Column="1"
+                                            Style="{StaticResource NigatPrimaryButtonStyle}"
+                                            Margin="8,0,0,0"
+                                            Height="34"
+                                            Padding="14,0"
+                                            Content="{Binding [ActivateLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                            Click="OnActivateLicenseClick" />
+                                    <Button x:Name="DeactivateLicenseButton"
+                                            Grid.Column="2"
+                                            Style="{StaticResource NigatSecondaryButtonStyle}"
+                                            Margin="6,0,0,0"
+                                            Height="34"
+                                            Padding="12,0"
+                                            Visibility="Collapsed"
+                                            Content="{Binding [DeactivateLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                            Click="OnDeactivateLicenseClick" />
+                                </Grid>
+
+                                <TextBlock Text="{Binding [SettingsLicensePlaceholder], Source={x:Static loc:LocalizationService.Instance}}"
+                                           FontSize="11"
+                                           Foreground="{StaticResource NigatTextMutedBrush}" />
+                                <TextBlock x:Name="LicenseFeedbackText"
+                                           FontSize="11.5"
+                                           TextWrapping="Wrap"
+                                           Margin="0,6,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource NigatSectionCardStyle}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right"
+                                        Style="{StaticResource NigatSecondaryButtonStyle}"
+                                        Content="{Binding [ExportDataLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                                        Click="OnExportDataClick" />
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                                    <TextBlock Text="Backup Notes &amp; Quick Data"
+                                               FontSize="12.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource NigatTextPrimaryBrush}" />
+                                    <TextBlock Text="Export your scratchpad &amp; sticky notes to a plain text file."
+                                               FontSize="11"
+                                               Foreground="{StaticResource NigatTextMutedBrush}"
+                                               Margin="0,2,0,0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Obsidian Footer Action Bar -->
+        <Border Grid.Row="2"
+                Background="{StaticResource NigatDockBackgroundBrush}"
+                BorderBrush="{StaticResource NigatCardBorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="20,12">
+            <DockPanel LastChildFill="False">
+                <Button DockPanel.Dock="Left"
+                        Style="{StaticResource NigatSecondaryButtonStyle}"
+                        Content="{Binding [RunSetupWizardLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                        Click="OnRunSetupWizardClick" />
+
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock x:Name="SaveFeedbackText"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0"
+                               FontSize="11.5"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource NigatStatusSuccessBrush}"
+                               Visibility="Collapsed"
+                               Text="✓ Settings saved" />
+
+                    <Button Style="{StaticResource NigatSecondaryButtonStyle}"
+                            Width="86"
+                            Height="32"
+                            Margin="0,0,8,0"
+                            Content="{Binding [CancelLabel], Source={x:Static loc:LocalizationService.Instance}}"
+                            Click="OnCancelClick" />
+                    <Button Style="{StaticResource NigatSecondaryButtonStyle}"
+                            Width="84"
+                            Height="32"
+                            Margin="0,0,8,0"
+                            Content="Apply"
+                            Click="OnApplyClick" />
+                    <Button Style="{StaticResource NigatPrimaryButtonStyle}"
+                            Height="32"
+                            Padding="16,0"
+                            Content="Save &amp; Close"
+                            Click="OnSaveClick" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

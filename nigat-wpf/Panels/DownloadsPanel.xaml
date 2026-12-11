@@ -1,0 +1,70 @@
+<UserControl x:Class="Nigat.Panels.DownloadsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Nigat.Localization"
+             FontFamily="{StaticResource NigatPrimaryFont}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <TextBlock Text="{Binding [NavDownloads], Source={x:Static loc:LocalizationService.Instance}}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource NigatAccentGoldBrush}"
+                       VerticalAlignment="Center" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Display Mode Options -->
+                <Border Background="{StaticResource NigatCardBackgroundBrush}"
+                        BorderBrush="{StaticResource NigatCardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="2"
+                        Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="ListViewButton" Click="OnSetListViewClick" Content="List" Style="{StaticResource NigatNotchButtonStyle}" Padding="7,2" FontSize="10" Margin="0,0,2,0" />
+                        <Button x:Name="CompactViewButton" Click="OnSetCompactViewClick" Content="Compact" Style="{StaticResource NigatNotchButtonStyle}" Padding="7,2" FontSize="10" Margin="0,0,2,0" />
+                        <Button x:Name="GridViewButton" Click="OnSetGridViewClick" Content="Grid" Style="{StaticResource NigatNotchButtonStyle}" Padding="7,2" FontSize="10" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Sort Toggle -->
+                <Button x:Name="SortButton" Click="OnCycleSortClick" Content="Sort: Newest" Style="{StaticResource NigatNotchButtonStyle}" FontSize="10" Padding="8,2" Margin="0,0,6,0" />
+                <Button Click="OnRefreshClick" Content="Refresh" Style="{StaticResource NigatNotchButtonStyle}" FontSize="10.5" Margin="0,0,6,0" />
+                <Button Click="OnOpenFolderClick" Content="Open Folder" Style="{StaticResource NigatNotchButtonStyle}" Foreground="{StaticResource NigatAccentGoldBrush}" FontSize="10.5" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="2">
+            <TextBox x:Name="FilterBox" Style="{StaticResource NigatTextBoxStyle}" Height="28" TextChanged="OnFilterChanged" />
+            <TextBlock x:Name="FilterPlaceholder"
+                       Text="Filter files in Downloads…"
+                       Foreground="{StaticResource NigatTextMutedBrush}"
+                       FontSize="11"
+                       Margin="10,0,10,0"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False" />
+        </Grid>
+
+        <Border Grid.Row="4" Style="{StaticResource NigatGlassCardStyle}" Padding="8">
+            <Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="FilesHost" />
+                </ScrollViewer>
+                <TextBlock x:Name="EmptyStateText"
+                           Text="No recent files found in your Downloads folder."
+                           FontSize="11"
+                           Foreground="{StaticResource NigatTextMutedBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

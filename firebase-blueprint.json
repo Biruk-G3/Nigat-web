@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "DeviceRecord": {
+      "title": "DeviceRecord",
+      "description": "Zero-login Windows desktop device installation and 7-day trial anchor.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "Anonymized SHA-256 derived Windows device identifier.",
+          "minLength": 10,
+          "maxLength": 64,
+          "pattern": "^nigat-[a-zA-Z0-9_\\-]+$"
+        },
+        "machineHash": {
+          "type": "string",
+          "description": "Secondary salted machine fingerprint hash.",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "Desktop client version string.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "osVersion": {
+          "type": "string",
+          "description": "Windows OS release descriptor.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "trialStartedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-validated timestamp when the 7-day trial began."
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest heartbeat."
+        },
+        "clockTamperFlag": {
+          "type": "boolean",
+          "description": "Whether local clock rollback >24h was detected."
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional machine nickname or developer workstation label.",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "deviceId",
+        "machineHash",
+        "appVersion",
+        "osVersion",
+        "trialStartedAt",
+        "lastSeenAt",
+        "clockTamperFlag"
+      ]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "Admin-governed subscription entitlement for a desktop Device ID.",
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "type": "string",
+          "description": "Target device identifier.",
+          "minLength": 10,
+          "maxLength": 64,
+          "pattern": "^nigat-[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "description": "Subscriber display name or Telegram handle.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["free", "trial", "pro_monthly", "pro_annual", "pro_lifetime"],
+          "description": "Assigned tier."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "grace", "expired", "revoked"],
+          "description": "Current subscription lifecycle status."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC expiration timestamp (empty string or omitted for lifetime/free)."
+        },
+        "licenseId": {
+          "type": "string",
+          "description": "Linked offline ECDSA license identifier if issued.",
+          "maxLength": 48
+        },
+        "adminNote": {
+          "type": "string",
+          "description": "Internal admin billing or Telebirr reference note.",
+          "maxLength": 200
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email of the admin who updated this subscription.",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest modification."
+        }
+      },
+      "required": [
+        "deviceId",
+        "buyerName",
+        "planTier",
+        "status",
+        "updatedByEmail",
+        "updatedAt"
+      ]
+    },
+    "AdminActionLog": {
+      "title": "AdminActionLog",
+      "description": "Immutable audit record of subscription grants, trial extensions, and revocations.",
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actionType": {
+          "type": "string",
+          "enum": ["grant_pro", "extend_trial", "revoke", "restore_trial", "register_device"]
+        },
+        "targetDeviceId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 64,
+          "pattern": "^nigat-[a-zA-Z0-9_\\-]+$"
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["free", "trial", "pro_monthly", "pro_annual", "pro_lifetime"]
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "actorEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actionId",
+        "actionType",
+        "targetDeviceId",
+        "planTier",
+        "actorUid",
+        "actorEmail",
+        "createdAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Allowlisted administrator account authorized to manage Nigat subscriptions.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedAt"]
+    },
+    "ReleaseRecord": {
+      "title": "ReleaseRecord",
+      "description": "Public Windows ZIP release metadata controlled by Admin.",
+      "type": "object",
+      "properties": {
+        "releaseId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "pattern": "^https://.*$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 100
+        },
+        "fileSizeLabel": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["releaseId", "version", "downloadUrl", "fileName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/DeviceRecord" },
+      "description": "Registered desktop installations keyed by anonymized Device ID."
+    },
+    "/subscriptions/{deviceId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Admin-managed subscription entitlement documents keyed by Device ID."
+    },
+    "/adminActions/{actionId}": {
+      "schema": { "$ref": "#/entities/AdminActionLog" },
+      "description": "Append-only audit trail of admin actions."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Allowlisted admin accounts."
+    },
+    "/releases/{releaseId}": {
+      "schema": { "$ref": "#/entities/ReleaseRecord" },
+      "description": "Public Windows release ZIP download metadata (releaseId='latest')."
+    },
+    "/test/connection": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Connection health check probe path."
+    }
+  }
+}

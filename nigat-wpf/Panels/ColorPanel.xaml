@@ -1,0 +1,90 @@
+<UserControl x:Class="Nigat.Panels.ColorPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Nigat.Localization"
+             FontFamily="{StaticResource NigatPrimaryFont}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <TextBlock Text="{Binding [NavColor], Source={x:Static loc:LocalizationService.Instance}}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource NigatAccentGoldBrush}" />
+            <Button x:Name="LiveSamplerBtn"
+                    DockPanel.Dock="Right"
+                    Click="OnToggleLiveSamplerClick"
+                    Content="Start Live Cursor Sampler"
+                    Style="{StaticResource NigatNotchButtonStyle}"
+                    Foreground="{StaticResource NigatAccentGoldBrush}"
+                    FontSize="10.5" />
+        </DockPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Swatch Preview -->
+            <Border Grid.Column="0" Style="{StaticResource NigatGlassCardStyle}" Padding="12">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border x:Name="SwatchPreview"
+                            Width="116"
+                            Height="116"
+                            CornerRadius="14"
+                            Background="#FFB020"
+                            BorderBrush="#33FFFFFF"
+                            BorderThickness="1" />
+                    <TextBlock x:Name="HintText"
+                               Text="Start sampler &amp; move cursor; click Stop to lock."
+                               FontSize="10"
+                               Foreground="{StaticResource NigatTextMutedBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Color Codes & Swatches -->
+            <Border Grid.Column="2" Style="{StaticResource NigatGlassCardStyle}" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0">
+                        <DockPanel Margin="0,0,0,6" LastChildFill="False">
+                            <TextBlock Text="HEX" FontSize="11" Foreground="{StaticResource NigatTextMutedBrush}" Width="44" VerticalAlignment="Center" />
+                            <TextBlock x:Name="HexValueText" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource NigatTextPrimaryBrush}" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" Click="OnCopyHexClick" Content="Copy HEX" Style="{StaticResource NigatNotchButtonStyle}" FontSize="10" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,6" LastChildFill="False">
+                            <TextBlock Text="RGB" FontSize="11" Foreground="{StaticResource NigatTextMutedBrush}" Width="44" VerticalAlignment="Center" />
+                            <TextBlock x:Name="RgbValueText" FontSize="12.5" Foreground="{StaticResource NigatTextPrimaryBrush}" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" Click="OnCopyRgbClick" Content="Copy RGB" Style="{StaticResource NigatNotchButtonStyle}" FontSize="10" />
+                        </DockPanel>
+                        <DockPanel LastChildFill="False">
+                            <TextBlock Text="HSL" FontSize="11" Foreground="{StaticResource NigatTextMutedBrush}" Width="44" VerticalAlignment="Center" />
+                            <TextBlock x:Name="HslValueText" FontSize="12.5" Foreground="{StaticResource NigatTextPrimaryBrush}" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" Click="OnCopyHslClick" Content="Copy HSL" Style="{StaticResource NigatNotchButtonStyle}" FontSize="10" />
+                        </DockPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2">
+                        <TextBlock Text="QUICK PALETTE &amp; HISTORY" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource NigatTextMutedBrush}" Margin="0,0,0,6" />
+                        <WrapPanel x:Name="HistorySwatches" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

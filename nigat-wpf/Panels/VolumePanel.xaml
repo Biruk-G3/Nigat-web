@@ -1,0 +1,90 @@
+<UserControl x:Class="Nigat.Panels.VolumePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:Nigat.Localization"
+             FontFamily="{StaticResource NigatPrimaryFont}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" LastChildFill="False">
+            <TextBlock Text="{Binding [NavVolume], Source={x:Static loc:LocalizationService.Instance}}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource NigatAccentGoldBrush}"
+                       VerticalAlignment="Center" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="MicMuteBtn"
+                        Click="OnToggleMicClick"
+                        Style="{StaticResource NigatNotchButtonStyle}"
+                        FontSize="10.5"
+                        Margin="0,0,6,0" />
+                <Button x:Name="RefreshSessionsBtn"
+                        Click="OnRefreshClick"
+                        Content="Refresh"
+                        Style="{StaticResource NigatNotchButtonStyle}"
+                        FontSize="10.5" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Master Volume Card -->
+        <Border Grid.Row="2" Style="{StaticResource NigatGlassCardStyle}" Padding="12">
+            <DockPanel LastChildFill="True">
+                <Button x:Name="MasterMuteBtn"
+                        DockPanel.Dock="Left"
+                        Click="OnToggleMasterMuteClick"
+                        Style="{StaticResource NigatNotchButtonStyle}"
+                        Foreground="{StaticResource NigatAccentGoldBrush}"
+                        Padding="8,4"
+                        Margin="0,0,10,0" />
+                <TextBlock x:Name="MasterPercentText"
+                           DockPanel.Dock="Right"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource NigatTextPrimaryBrush}"
+                           VerticalAlignment="Center"
+                           Width="42"
+                           TextAlignment="Right" />
+                <Slider x:Name="MasterSlider"
+                        Minimum="0"
+                        Maximum="100"
+                        VerticalAlignment="Center"
+                        ValueChanged="OnMasterSliderChanged" />
+            </DockPanel>
+        </Border>
+
+        <!-- Per-App Audio Sessions -->
+        <Border Grid.Row="4" Style="{StaticResource NigatGlassCardStyle}" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="6" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0"
+                           Text="ACTIVE APP AUDIO SESSIONS"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource NigatTextMutedBrush}" />
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="SessionsHost" />
+                </ScrollViewer>
+                <TextBlock x:Name="NoSessionsText"
+                           Grid.Row="2"
+                           Text="No active background app audio streams detected."
+                           FontSize="11"
+                           Foreground="{StaticResource NigatTextMutedBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Visibility="Collapsed" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

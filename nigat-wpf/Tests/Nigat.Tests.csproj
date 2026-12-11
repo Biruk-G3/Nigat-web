@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Core\SpringPhysics.cs" Link="Core\SpringPhysics.cs" />
+    <Compile Include="..\Core\HoverTracker.cs" Link="Core\HoverTracker.cs" />
+    <Compile Include="..\Core\GlobalHotkeyParser.cs" Link="Core\GlobalHotkeyParser.cs" />
+    <Compile Include="..\Core\EthiopianCalendarService.cs" Link="Core\EthiopianCalendarService.cs" />
+    <Compile Include="..\Localization\LocalizationService.cs" Link="Localization\LocalizationService.cs" />
+    <Compile Include="..\Services\TimerService.cs" Link="Services\TimerService.cs" />
+    <Compile Include="..\Services\NotesService.cs" Link="Services\NotesService.cs" />
+    <Compile Include="..\Services\PowerService.cs" Link="Services\PowerService.cs" />
+    <Compile Include="..\Services\TrialService.cs" Link="Services\TrialService.cs" />
+    <Compile Include="..\Services\LicenseTokenCodec.cs" Link="Services\LicenseTokenCodec.cs" />
+    <Compile Include="..\Services\LicenseService.cs" Link="Services\LicenseService.cs" />
+    <Compile Include="..\Services\DataExportService.cs" Link="Services\DataExportService.cs" />
+    <Compile Include="..\Services\QrMatrixGenerator.cs" Link="Services\QrMatrixGenerator.cs" />
+    <Compile Include="..\Services\PhoneRemoteServer.cs" Link="Services\PhoneRemoteServer.cs" />
+    <Compile Include="..\Services\DevToolsService.cs" Link="Services\DevToolsService.cs" />
+    <Compile Include="..\Services\MacroService.cs" Link="Services\MacroService.cs" />
+    <Compile Include="..\Settings\NigatSettings.cs" Link="Settings\NigatSettings.cs" />
+    <Compile Include="..\Settings\SettingsService.cs" Link="Settings\SettingsService.cs" />
+    <EmbeddedResource Include="..\Assets\holidays.json" LogicalName="Nigat.Assets.holidays.json" />
+    <EmbeddedResource Include="..\Localization\Strings.resx" ManifestResourceName="Nigat.Localization.Strings" />
+    <EmbeddedResource Include="..\Localization\Strings.am.resx" ManifestResourceName="Nigat.Localization.Strings.am" />
+  </ItemGroup>
+
+</Project>

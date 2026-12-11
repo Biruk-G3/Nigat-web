@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName">
+    <value>ንጋት</value>
+  </data>
+  <data name="LanguageName">
+    <value>አማርኛ</value>
+  </data>
+  <data name="LanguageToggleLabel">
+    <value>English</value>
+  </data>
+  <data name="EthiopianEraSuffix">
+    <value>ዓ.ም</value>
+  </data>
+  <data name="GregorianPrefix">
+    <value>ፈረንጆች</value>
+    <comment>// TODO: verify translation (alternative: ግሪጎሪያን)</comment>
+  </data>
+  <data name="TimeMode24h">
+    <value>24 ሰዓት</value>
+  </data>
+  <data name="TimeMode12h">
+    <value>12 ሰዓት</value>
+  </data>
+  <data name="TimeModeEthiopian">
+    <value>የኢትዮጵያ</value>
+  </data>
+  <data name="UpcomingHolidayLabel">
+    <value>ቀጣይ በዓል</value>
+  </data>
+  <data name="InDaysLabel">
+    <value>በ{0} ቀን ውስጥ</value>
+    <comment>// TODO: verify translation for plural phrasing</comment>
+  </data>
+  <data name="TodayLabel">
+    <value>ዛሬ</value>
+  </data>
+  <data name="UnverifiedDateTag">
+    <value>ያልተረጋገጠ</value>
+  </data>
+  <data name="HoverHint">
+    <value>መዳፊቱን ሲያርቁ ይዘጋል · ከውጭ ጠቅ ሲያደርጉ ያልፋል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="NavHome">
+    <value>መነሻ</value>
+  </data>
+  <data name="NavTimers">
+    <value>ሰዓት መቁጠሪያ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="NavNotes">
+    <value>ማስታወሻ</value>
+  </data>
+  <data name="PomodoroLabel">
+    <value>ፖሞዶሮ</value>
+  </data>
+  <data name="CountdownLabel">
+    <value>ቆጣሪ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="StopwatchLabel">
+    <value>የሩጫ ሰዓት</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="FocusLabel">
+    <value>ትኩረት</value>
+  </data>
+  <data name="BreakLabel">
+    <value>እረፍት</value>
+  </data>
+  <data name="TaskPlaceholder">
+    <value>የሥራ ስም (አማራጭ)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="StartLabel">
+    <value>ጀምር</value>
+  </data>
+  <data name="PauseLabel">
+    <value>አቁም</value>
+  </data>
+  <data name="ResetLabel">
+    <value>ዳግም አስጀምር</value>
+  </data>
+  <data name="TimerDoneLabel">
+    <value>ሰዓቱ አልቋል</value>
+  </data>
+  <data name="TimerIdleLabel">
+    <value>የሚሠራ ሰዓት የለም</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="MusicPhasePlaceholder">
+    <value>የሙዚቃ መቆጣጠሪያ በምዕራፍ 5 ይመጣል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="NotesPlaceholder">
+    <value>አጭር ማስታወሻ በአማርኛ ወይም በእንግሊዝኛ ይጻፉ…</value>
+  </data>
+  <data name="SavedLabel">
+    <value>በኮምፒውተሩ ላይ ተቀምጧል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SavingLabel">
+    <value>በማስቀመጥ ላይ…</value>
+  </data>
+  <data name="CopyLabel">
+    <value>ቅዳ</value>
+  </data>
+  <data name="ClearLabel">
+    <value>አጽዳ</value>
+  </data>
+  <data name="DockTimers">
+    <value>ሰዓት</value>
+  </data>
+  <data name="NavMusic">
+    <value>አሁን የሚጫወት</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="DockMusic">
+    <value>ሙዚቃ</value>
+  </data>
+  <data name="NavPower">
+    <value>ኃይል እና ባትሪ</value>
+  </data>
+  <data name="DockPower">
+    <value>ኃይል</value>
+  </data>
+  <data name="PrevTrackLabel">
+    <value>ቀዳሚ</value>
+  </data>
+  <data name="NextTrackLabel">
+    <value>ቀጣይ</value>
+  </data>
+  <data name="PlayLabel">
+    <value>አጫውት</value>
+  </data>
+  <data name="PlayingLabel">
+    <value>በመጫወት ላይ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="PausedLabel">
+    <value>ቆሟል</value>
+  </data>
+  <data name="NothingPlayingLabel">
+    <value>ምንም የሚጫወት የለም</value>
+  </data>
+  <data name="StartMediaHint">
+    <value>በማንኛውም መተግበሪያ ሙዚቃ ወይም ቪዲዮ ያጫውቱ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="UnknownTrackLabel">
+    <value>ያልታወቀ ትራክ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="AcPowerNoBattery">
+    <value>የኤሌክትሪክ ኃይል · ባትሪ የለም</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="ChargingLabel">
+    <value>እየሞላ ነው</value>
+  </data>
+  <data name="PluggedInLabel">
+    <value>ተሰክቷል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="OnBatteryLabel">
+    <value>በባትሪ ላይ</value>
+  </data>
+  <data name="CriticalBatteryLabel">
+    <value>ባትሪ በጣም ዝቅተኛ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="PowerCutAlertLabel">
+    <value>የመብራት መቋረጥ ማንቂያ (AC → ባትሪ)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="EnabledLabel">
+    <value>ነቅቷል</value>
+  </data>
+  <data name="DisabledLabel">
+    <value>ቦዝኗል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="WarnAtLabel">
+    <value>ማስጠንቀቂያ</value>
+  </data>
+  <data name="CritAtLabel">
+    <value>አስቸኳይ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="EstimatingTimeLabel">
+    <value>ጊዜ በመገመት ላይ…</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LeftLabel">
+    <value>ቀሪ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="PowerCutAlertMessage">
+    <value>መብራት ጠፍቷል · በባትሪ ({0}%)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LowBatteryMessage">
+    <value>ዝቅተኛ ባትሪ ({0}%)</value>
+  </data>
+  <data name="CriticalBatteryMessage">
+    <value>ባትሪ ሊያልቅ ነው ({0}%)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="MutedLabel">
+    <value>ዝም</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayToggleNotch">
+    <value>ኖቹን ክፈት/ዝጋ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayPause">
+    <value>ኖቹን አቁም</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayResume">
+    <value>ኖቹን ቀጥል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TraySettings">
+    <value>ቅንብሮች…</value>
+  </data>
+  <data name="TrayStartWithWindows">
+    <value>ከዊንዶውስ ጋር አስጀምር</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayQuit">
+    <value>ውጣ</value>
+  </data>
+  <data name="TrayTooltip">
+    <value>ንጋት — የዴስክቶፕ ኖች</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayTooltipPaused">
+    <value>ንጋት — ቆሟል</value>
+  </data>
+  <data name="SettingsTitle">
+    <value>የንጋት ቅንብሮች</value>
+  </data>
+  <data name="SettingsSubtitle">
+    <value>ቋንቋ፣ የኢትዮጵያ ቀን መቁጠሪያ፣ ፓነሎች፣ ስክሪን እና አቋራጭ ቁልፍ ያስተካክሉ።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsGeneralSection">
+    <value>ቋንቋ እና ቀን መቁጠሪያ</value>
+  </data>
+  <data name="SettingsLanguageLabel">
+    <value>ቋንቋ</value>
+  </data>
+  <data name="SettingsPrimaryCalendarLabel">
+    <value>ዋና ቀን መቁጠሪያ</value>
+  </data>
+  <data name="CalendarEthiopianOption">
+    <value>የኢትዮጵያ ቀን መቁጠሪያ</value>
+  </data>
+  <data name="CalendarGregorianOption">
+    <value>የፈረንጆች ቀን መቁጠሪያ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsTimeModeLabel">
+    <value>የሰዓት አቆጣጠር</value>
+  </data>
+  <data name="SettingsPanelsSection">
+    <value>ፓነሎች እና ቅደም ተከተል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="MoveUpLabel">
+    <value>ወደ ላይ</value>
+  </data>
+  <data name="MoveDownLabel">
+    <value>ወደ ታች</value>
+  </data>
+  <data name="SettingsDisplayBehaviorSection">
+    <value>ስክሪን፣ መክፈቻ እና አጀማመር</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsMonitorLabel">
+    <value>የሚታይበት ስክሪን</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="MonitorPrimaryAuto">
+    <value>ዋናው ስክሪን (ራስ-ሰር)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsHoverDelayLabel">
+    <value>መዳፊቱ ሲርቅ የመዝጊያ ጊዜ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsHotkeyLabel">
+    <value>ኖቹን መክፈቻ አቋራጭ ቁልፍ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="HotkeyRegisteredStatus">
+    <value>ንቁ ነው</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="HotkeyUnavailableStatus">
+    <value>ልክ ያልሆነ ወይም በሌላ መተግበሪያ ተይዟል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsPowerSection">
+    <value>የኃይል እና ባትሪ ማንቂያዎች</value>
+  </data>
+  <data name="SettingsLowPercentLabel">
+    <value>ዝቅተኛ ባትሪ ማንቂያ (%)</value>
+  </data>
+  <data name="SettingsCriticalPercentLabel">
+    <value>አስቸኳይ ባትሪ ማንቂያ (%)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsLicenseSection">
+    <value>ሙከራ እና ፈቃድ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SettingsLicensePlaceholder">
+    <value>የፈቃድ ቁልፍ (NIGAT-XXXX-…)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="RunSetupWizardLabel">
+    <value>የመጀመሪያ ቅንብርን አስጀምር…</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SaveLabel">
+    <value>አስቀምጥ</value>
+  </data>
+  <data name="CancelLabel">
+    <value>ተወው</value>
+  </data>
+  <data name="SetupTitle">
+    <value>እንኳን ወደ ንጋት በደህና መጡ</value>
+  </data>
+  <data name="SetupSubtitle">
+    <value>መነሻ ምርጫዎችዎን በአጭሩ ይምረጡ። በኋላ ከታችኛው አዶ መቀየር ይችላሉ።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SetupPanelsHint">
+    <value>በኖቹ ውስጥ የሚታዩትን ፓነሎች ይምረጡ፦</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="SetupFinishLabel">
+    <value>ንጋትን መጠቀም ጀምር</value>
+  </data>
+  <data name="TrialDaysLeftLabel">
+    <value>ሙከራ · {0} ቀን ቀሪ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrialLastDayLabel">
+    <value>ሙከራ · የመጨረሻ ቀን</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayTrialStatus">
+    <value>ሙከራ፡ {0} ቀናት ቀርተዋል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayLicensedStatus">
+    <value>ፈቃድ ያለው · {0}</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrayExpiredStatus">
+    <value>የሙከራ ጊዜ አልቋል — ያንቁ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrialReminderBanner">
+    <value>ሙከራ በ{0} ቀን ያልቃል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LicensedBadge">
+    <value>ፈቃድ ያለው</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrialExpiredTitle">
+    <value>የ7 ቀን ነጻ ሙከራ አልቋል</value>
+  </data>
+  <data name="TrialExpiredUsage">
+    <value>ከ7 የሙከራ ቀናት ውስጥ {0} ቀን ጥቅም ላይ ውሏል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="TrialClockTamperedNote">
+    <value>የስርዓት ሰዓት ወደ ኋላ መመለሱ ተገኝቷል — ሙከራው አልቋል።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="PurchaseInstructions">
+    <value>በቴሌብር፣ CBE Birr ወይም በባንክ {0} ከፍለው ደረሰኝዎን ወደ {1} ይላኩ።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="PasteLicenseKeyHint">
+    <value>የፈቃድ ቁልፍ እዚህ ይለጥፉ (NIGAT-XXXX-…)</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="ActivateLabel">
+    <value>አንቃ</value>
+  </data>
+  <data name="ExportDataLabel">
+    <value>መረጃዬን አውጣ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="ExportShortLabel">
+    <value>አውጣ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="ExportSuccessLabel">
+    <value>ማስታወሻዎች ወደ {0} ተቀምጠዋል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LicenseActivatedMessage">
+    <value>ለ{0} ({1}) ነቅቷል</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LicenseInvalidChecksum">
+    <value>ቁልፉ ላይ ስህተት አለ። እባክዎ በትክክል መለጠፉን ያረጋግጡ።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LicenseInvalidSignature">
+    <value>ልክ ያልሆነ የፈቃድ ፊርማ።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LicenseInvalidFormat">
+    <value>ያልተለመደ የፈቃድ ቁልፍ ቅርጸት።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="LicenseRevokedMessage">
+    <value>ይህ የፈቃድ ቁልፍ ተሰርዟል።</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="DeactivateLabel">
+    <value>ቁልፉን አስወግድ</value>
+    <comment>// TODO: verify translation</comment>
+  </data>
+  <data name="NavStats">
+    <value>የስርዓት መረጃ</value>
+  </data>
+  <data name="NavSounds">
+    <value>የትኩረት ድምፆች</value>
+  </data>
+  <data name="NavVolume">
+    <value>ድምፅ</value>
+  </data>
+  <data name="NavCalendar">
+    <value>ቀን መቁጠሪያ</value>
+  </data>
+  <data name="NavClipboard">
+    <value>ቅጂ ታሪክ</value>
+  </data>
+  <data name="NavDownloads">
+    <value>የወረዱ ፋይሎች</value>
+  </data>
+  <data name="NavControls">
+    <value>ፈጣን መቆጣጠሪያ</value>
+  </data>
+  <data name="NavShelf">
+    <value>መደርደሪያ</value>
+  </data>
+  <data name="NavConverter">
+    <value>ምስል መቀየሪያ</value>
+  </data>
+  <data name="NavScreenTime">
+    <value>የስክሪን ጊዜ</value>
+  </data>
+  <data name="NavWeather">
+    <value>የአየር ሁኔታ</value>
+  </data>
+  <data name="NavLinks">
+    <value>ፈጣን ማገናኛ</value>
+  </data>
+  <data name="NavEmoji">
+    <value>ኢሞጂ</value>
+  </data>
+  <data name="NavColor">
+    <value>ቀለም መራጭ</value>
+  </data>
+  <data name="NavMessage">
+    <value>የኖች መልዕክት</value>
+  </data>
+  <data name="NavSnippets">
+    <value>ፈጣን ጽሑፎች</value>
+  </data>
+  <data name="NavScratchpad">
+    <value>ፈጣን ማስታወሻ</value>
+  </data>
+  <data name="SettingsThemeLabel">
+    <value>የንጋት ገጽታ (Theme)</value>
+  </data>
+  <data name="PanelRemoteTitle">
+    <value>የስልክ መቆጣጠሪያ</value>
+  </data>
+  <data name="PanelPortsTitle">
+    <value>የፖርት ተቆጣጣሪ</value>
+  </data>
+  <data name="PanelDevToolsTitle">
+    <value>የገንቢ መሳሪያዎች</value>
+  </data>
+  <data name="PanelMacrosTitle">
+    <value>ፈጣን ትዕዛዞች</value>
+  </data>
+  <data name="PanelLicenseTitle">
+    <value>ምዝገባ እና ሙከራ</value>
+  </data>
+</root>

@@ -1,0 +1,131 @@
+<UserControl x:Class="Nigat.Panels.RemotePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource NigatPrimaryFont}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Phone Remote (LAN Wi-Fi)"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource NigatAccentGoldBrush}" />
+                <TextBlock x:Name="ServerStatusText"
+                           Text="Stopped"
+                           Margin="10,0,0,0"
+                           FontSize="11"
+                           Foreground="{StaticResource NigatTextMutedBrush}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Click="OnRotatePinClick"
+                        Content="Rotate PIN"
+                        Style="{StaticResource NigatNotchButtonStyle}"
+                        Padding="9,4"
+                        Margin="0,0,6,0" />
+                <Button x:Name="ToggleServerButton"
+                        Click="OnToggleServerClick"
+                        Content="Start Remote"
+                        Style="{StaticResource NigatNotchButtonStyle}"
+                        Foreground="{StaticResource NigatAccentGoldBrush}"
+                        Padding="11,4" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Crisp Vector QR Code Box -->
+            <Border Grid.Column="0"
+                    Background="#FFFFFFFF"
+                    CornerRadius="12"
+                    Padding="10"
+                    Width="172"
+                    Height="172"
+                    VerticalAlignment="Center">
+                <Image x:Name="QrCodeImage" Stretch="Uniform" />
+            </Border>
+
+            <!-- Connection Details + Last Phone Action -->
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <Border Background="{StaticResource NigatCardBackgroundBrush}"
+                        BorderBrush="{StaticResource NigatCardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="12,9"
+                        Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="1. SCAN QR WITH PHONE CAMERA (SAME WI-FI)"
+                                   FontSize="9.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource NigatTextMutedBrush}" />
+                        <TextBlock x:Name="LanUrlText"
+                                   FontSize="11.5"
+                                   FontFamily="Consolas"
+                                   Foreground="{StaticResource NigatTextPrimaryBrush}"
+                                   Margin="0,4,0,0"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Border>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="{StaticResource NigatCardBackgroundBrush}"
+                            BorderBrush="{StaticResource NigatCardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="10,8">
+                        <StackPanel>
+                            <TextBlock Text="PAIRING PIN" FontSize="9.5" Foreground="{StaticResource NigatTextMutedBrush}" />
+                            <TextBlock x:Name="PinText"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       FontFamily="Consolas"
+                                       Foreground="{StaticResource NigatAccentGoldBrush}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            Background="{StaticResource NigatCardBackgroundBrush}"
+                            BorderBrush="{StaticResource NigatCardBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="10,8">
+                        <StackPanel>
+                            <TextBlock Text="REQUESTS" FontSize="9.5" Foreground="{StaticResource NigatTextMutedBrush}" />
+                            <TextBlock x:Name="RequestsCountText"
+                                       Text="0"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       FontFamily="Consolas"
+                                       Foreground="{StaticResource NigatStatusSuccessBrush}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <TextBlock x:Name="LastActionText"
+                           FontSize="11"
+                           Foreground="{StaticResource NigatTextMutedBrush}"
+                           TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

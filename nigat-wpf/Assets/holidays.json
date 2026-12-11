@@ -1,0 +1,127 @@
+{
+  "fixedEthiopianHolidays": [
+    {
+      "id": "enkutatash",
+      "nameEn": "Enkutatash (Ethiopian New Year)",
+      "nameAm": "እንቁጣጣሽ (አዲስ ዓመት)",
+      "ethMonth": 1,
+      "ethDay": 1,
+      "isFasting": false,
+      "verified": true
+    },
+    {
+      "id": "meskel",
+      "nameEn": "Meskel (Finding of the True Cross)",
+      "nameAm": "መስቀል",
+      "ethMonth": 1,
+      "ethDay": 17,
+      "isFasting": false,
+      "verified": true
+    },
+    {
+      "id": "genna",
+      "nameEn": "Genna (Ethiopian Christmas)",
+      "nameAm": "ገና (ልደት)",
+      "ethMonth": 4,
+      "ethDay": 29,
+      "postLeapEthDay": 28,
+      "isFasting": false,
+      "verified": true,
+      "note": "Falls on Tahsas 28 in the year immediately following an Ethiopian leap year (stays Jan 7 Gregorian)."
+    },
+    {
+      "id": "timkat",
+      "nameEn": "Timkat (Epiphany)",
+      "nameAm": "ጥምቀት",
+      "ethMonth": 5,
+      "ethDay": 11,
+      "isFasting": false,
+      "verified": true
+    },
+    {
+      "id": "adwa",
+      "nameEn": "Adwa Victory Day",
+      "nameAm": "የዓድዋ ድል በዓል",
+      "ethMonth": 6,
+      "ethDay": 23,
+      "isFasting": false,
+      "verified": true
+    },
+    {
+      "id": "patriots",
+      "nameEn": "Ethiopian Patriots' Victory Day",
+      "nameAm": "የአርበኞች ድል ቀን",
+      "ethMonth": 8,
+      "ethDay": 27,
+      "isFasting": false,
+      "verified": true
+    },
+    {
+      "id": "ginbot20",
+      "nameEn": "Downfall of the Derg",
+      "nameAm": "ግንቦት 20",
+      "ethMonth": 9,
+      "ethDay": 20,
+      "isFasting": false,
+      "verified": true
+    }
+  ],
+  "fixedGregorianHolidays": [
+    {
+      "id": "labour_day",
+      "nameEn": "International Labour Day",
+      "nameAm": "ዓለም አቀፍ የሠራተኞች ቀን",
+      "gregMonth": 5,
+      "gregDay": 1,
+      "isFasting": false,
+      "verified": true
+    }
+  ],
+  "moveableHolidays": [
+    {
+      "id": "abiy_tsom_2019",
+      "nameEn": "Abiy Tsom (Great Lent starts)",
+      "nameAm": "ዓቢይ ጾም መግቢያ",
+      "gregDate": "2027-02-15",
+      "isFasting": true,
+      "verified": false,
+      "note": "Check against official Ethiopian Orthodox Tewahedo Church calendar for 2019 E.C."
+    },
+    {
+      "id": "siklet_2019",
+      "nameEn": "Siklet (Good Friday)",
+      "nameAm": "ስቅለት",
+      "gregDate": "2027-04-30",
+      "isFasting": true,
+      "verified": false,
+      "note": "Check against official Ethiopian Orthodox Tewahedo Church calendar for 2019 E.C."
+    },
+    {
+      "id": "fasika_2019",
+      "nameEn": "Fasika (Ethiopian Easter)",
+      "nameAm": "ፋሲካ (ትንሣኤ)",
+      "gregDate": "2027-05-02",
+      "isFasting": false,
+      "verified": false,
+      "note": "Check against official Ethiopian Orthodox Tewahedo Church calendar for 2019 E.C."
+    },
+    {
+      "id": "eid_fitr_2027",
+      "nameEn": "Eid al-Fitr (subject to moon sighting)",
+      "nameAm": "ኢድ አል ፈጥር",
+      "gregDate": "2027-03-09",
+      "isFasting": false,
+      "verified": false,
+      "note": "Hijri lunar date; verify locally upon moon sighting."
+    },
+    {
+      "id": "eid_adha_2027",
+      "nameEn": "Eid al-Adha / Arafah (subject to moon sighting)",
+      "nameAm": "ኢድ አል አድሐ (አረፋ)",
+      "gregDate": "2027-05-16",
+      "isFasting": false,
+      "verified": false,
+      "note": "Hijri lunar date; verify locally upon moon sighting."
+    }
+  ]
+}
