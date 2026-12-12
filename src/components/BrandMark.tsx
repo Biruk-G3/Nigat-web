@@ -20,7 +20,7 @@ export function BrandMark({ size = 24, className = '' }: BrandMarkProps) {
         width={size}
         height={size}
         onError={() => setLoadError(true)}
-        className={`rounded-md object-cover shadow-sm ring-1 ring-white/10 shrink-0 ${className}`}
+        className={`rounded-md object-cover ring-1 ring-white/10 shrink-0 ${className}`}
       />
     );
   }
