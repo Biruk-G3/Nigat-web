@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { ArrowRight, Download, MonitorPlay } from 'lucide-react';
-import { BrandMark } from './BrandMark';
+import { HeroNotchPreview } from './HeroNotchPreview';
 
 export type AppRoute = '/' | '/simulator' | '/solution' | '/checklist' | '/admin';
 
@@ -61,8 +60,6 @@ export function NigatLandingPage({
   downloadNotice,
   onDismissDownloadNotice,
 }: NigatLandingPageProps) {
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
-
   const releaseLabel = releaseInfo
     ? `${releaseInfo.fileName}${releaseInfo.version ? ` · ${releaseInfo.version}` : ''}${releaseInfo.fileSizeLabel ? ` · ${releaseInfo.fileSizeLabel}` : ''}`
     : 'Windows 10 & 11 (x64) · Portable ZIP';
@@ -81,7 +78,7 @@ export function NigatLandingPage({
                 style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)' }}
                 className="font-bold tracking-tight leading-[1.08] text-[#F5F5F7] text-balance max-w-2xl"
               >
-                The top-screen notch built for Ethiopian time and developer speed.
+                The notch your Windows desktop was missing
               </h1>
               <p className="text-[15px] leading-relaxed text-[#8E8E93] max-w-xl">
                 Nigat (ንጋት) tucks an interactive command pill at the top of your Windows display.
@@ -111,35 +108,12 @@ export function NigatLandingPage({
                   <span>Try Interactive Simulator</span>
                 </button>
               </div>
-              <div className="text-xs text-[#8E8E93] font-mono">{releaseLabel}</div>
+              <div className="text-xs text-[#8E8E93] font-mono">7-day full trial · {releaseLabel}</div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[280px] rounded-2xl border border-white/10 bg-[#111317] overflow-hidden">
-              {!heroImgFailed ? (
-                <img
-                  src="/src/assets/images/hero_nigat_desktop_1796987052211.jpg"
-                  alt="Nigat Windows desktop workspace featuring a top-edge amber notch bar on a dark monitor"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgFailed(true)}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full min-h-[280px] bg-gradient-to-br from-[#16191E] via-[#111317] to-[#0B0C0E] flex flex-col items-center justify-center gap-3 p-8 text-center">
-                  <BrandMark size={40} />
-                  <div className="text-sm font-semibold text-[#F5F5F7]">Nigat · ንጋት Desktop Workspace</div>
-                  <div className="text-xs text-[#8E8E93] max-w-xs">
-                    Hardware-inspired top notch for Ethiopian calendars, timers, port watching, and phone remote control.
-                  </div>
-                </div>
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/75 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-[#F5F5F7]/90">
-                <span>Spring-animated notch pill · Ctrl+Alt+N</span>
-                <span className="font-mono tabular-nums text-[#FFB020]">660 × 370 px</span>
-              </div>
-            </div>
+            <HeroNotchPreview />
           </div>
         </div>
 
@@ -147,19 +121,19 @@ export function NigatLandingPage({
         <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/10 rounded-xl bg-[#111317] divide-y lg:divide-y-0 lg:divide-x divide-white/10">
           <div className="p-5 space-y-1">
             <div className="text-2xl font-bold font-mono tabular-nums text-[#F5F5F7]">27</div>
-            <div className="text-xs text-[#8E8E93]">Integrated notch panels &amp; developer tools</div>
+            <div className="text-xs text-[#8E8E93]">Notch panels and developer tools</div>
           </div>
           <div className="p-5 space-y-1">
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#FFB020]">7 Days</div>
-            <div className="text-xs text-[#8E8E93]">Zero-login full trial on first launch</div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#F5F5F7]">7 days</div>
+            <div className="text-xs text-[#8E8E93]">Full Pro trial, no account needed</div>
           </div>
           <div className="p-5 space-y-1">
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#1FA45B]">Free</div>
-            <div className="text-xs text-[#8E8E93]">Ethiopian Clock &amp; Calendar remain free forever</div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#F5F5F7]">Free clock</div>
+            <div className="text-xs text-[#8E8E93]">Ethiopian Clock and Calendar, free forever</div>
           </div>
           <div className="p-5 space-y-1">
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#F5F5F7]">LAN :48290</div>
-            <div className="text-xs text-[#8E8E93]">Offline Wi-Fi QR phone remote with zero cloud lag</div>
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#F5F5F7]">Wi-Fi remote</div>
+            <div className="text-xs text-[#8E8E93]">Control your PC from your phone, no cloud</div>
           </div>
         </div>
       </section>
