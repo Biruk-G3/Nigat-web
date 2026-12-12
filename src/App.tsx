@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
-import { Download } from 'lucide-react';
 import { AdminDashboard } from './components/AdminDashboard';
 import { BrandMark } from './components/BrandMark';
 import { ChecklistView } from './components/ChecklistView';
 import { DesktopSimulator } from './components/DesktopSimulator';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NigatLandingPage, type AppRoute, type ReleaseInfo } from './components/NigatLandingPage';
+import { NotchNav } from './components/NotchNav';
 import { SolutionExplorer } from './components/SolutionExplorer';
 import { db } from './firebase';
 
@@ -153,102 +153,14 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-[#0B0C0E] text-[#F5F5F7] flex flex-col">
-        {/* Strict 3-Zone Top Bar Contract */}
-        <header className="border-b border-white/10 bg-[#0B0C0E]">
-          <div className="max-w-[1360px] mx-auto px-6 py-4 flex items-center justify-between gap-8">
-            {/* Zone 1: Single-line Brand Title */}
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate('/');
-              }}
-              className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 text-base font-semibold tracking-tight text-[#F5F5F7] hover:text-[#FFB020] transition-colors"
-            >
-              <BrandMark size={22} />
-              <span>Nigat</span>
-            </a>
-
-            {/* Zone 2: Clean Single-Line Nav Links */}
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary navigation">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/');
-                }}
-                className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-                  route === '/'
-                    ? 'border-[#FFB020] text-[#F5F5F7]'
-                    : 'border-transparent text-[#8E8E93] hover:text-[#F5F5F7]'
-                }`}
-              >
-                Overview
-              </a>
-              <a
-                href="/#features"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/', 'features');
-                }}
-                className="py-1 border-b-2 border-transparent text-[#8E8E93] hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0"
-              >
-                Features
-              </a>
-              <a
-                href="/simulator"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/simulator');
-                }}
-                className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-                  route === '/simulator'
-                    ? 'border-[#FFB020] text-[#F5F5F7]'
-                    : 'border-transparent text-[#8E8E93] hover:text-[#F5F5F7]'
-                }`}
-              >
-                Simulator
-              </a>
-              <a
-                href="/#pricing"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/', 'pricing');
-                }}
-                className="py-1 border-b-2 border-transparent text-[#8E8E93] hover:text-[#F5F5F7] transition-colors whitespace-nowrap shrink-0"
-              >
-                Pricing
-              </a>
-              <a
-                href="/solution"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/solution');
-                }}
-                className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-                  route === '/solution'
-                    ? 'border-[#FFB020] text-[#F5F5F7]'
-                    : 'border-transparent text-[#8E8E93] hover:text-[#F5F5F7]'
-                }`}
-              >
-                Source
-              </a>
-            </nav>
-
-            {/* Zone 3: Single Primary Action */}
-            <button
-              type="button"
-              onClick={handleDownloadWindowsZip}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFB020] text-[#000000] text-xs font-semibold hover:bg-[#FFB020]/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download ZIP</span>
-            </button>
-          </div>
-        </header>
+        <NotchNav
+          currentRoute={route}
+          onNavigate={navigate}
+          onDownloadWindowsZip={handleDownloadWindowsZip}
+        />
 
         {/* Main Content Canvas */}
-        <main className="flex-1 max-w-[1360px] w-full mx-auto px-6 py-8 space-y-6">
+        <main className="flex-1 max-w-[1360px] w-full mx-auto px-6 pt-10 sm:pt-12 pb-8 space-y-6">
           {route !== '/' && (
             <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-5">
               <div className="space-y-1">
