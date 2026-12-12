@@ -5,6 +5,7 @@ import { BrandMark } from './components/BrandMark';
 import { ChecklistView } from './components/ChecklistView';
 import { DesktopSimulator } from './components/DesktopSimulator';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { LegalDocumentView } from './components/LegalDocumentView';
 import { NigatLandingPage, type AppRoute, type ReleaseInfo } from './components/NigatLandingPage';
 import { NotchNav } from './components/NotchNav';
 import { SolutionExplorer } from './components/SolutionExplorer';
@@ -16,6 +17,8 @@ function resolveRoute(pathname: string): AppRoute {
   if (normalized === '/simulator') return '/simulator';
   if (normalized === '/solution') return '/solution';
   if (normalized === '/checklist') return '/checklist';
+  if (normalized === '/privacy') return '/privacy';
+  if (normalized === '/terms') return '/terms';
   return '/';
 }
 
@@ -171,6 +174,16 @@ export default function App() {
       subtitle:
         'Manage device trials, publish your built Windows ZIP download link, and issue Pro grants or revocations.',
     },
+    '/privacy': {
+      title: 'Nigat Privacy Policy',
+      subtitle:
+        'How Nigat handles local-first desktop data, trial Device IDs, LAN Phone Remote pairing, and Pro activation records.',
+    },
+    '/terms': {
+      title: 'Nigat Terms of Use',
+      subtitle:
+        'Commercial software license terms for Nigat Windows 10 & 11, 7-day Pro trials, and Pro subscriptions.',
+    },
   };
 
   return (
@@ -221,18 +234,22 @@ export default function App() {
           {route === '/solution' && <SolutionExplorer />}
           {route === '/checklist' && <ChecklistView />}
           {route === '/admin' && <AdminDashboard />}
+          {route === '/privacy' && <LegalDocumentView doc="privacy" />}
+          {route === '/terms' && <LegalDocumentView doc="terms" />}
         </main>
 
         {/* Quiet Footer */}
         <footer className="border-t border-[var(--bd)] bg-[var(--bg)]">
           <div className="max-w-[1360px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--mu)]">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <BrandMark size={18} />
               <span className="font-medium text-[var(--tx)]">Nigat · ንጋት</span>
               <span aria-hidden="true">·</span>
               <span>Windows 10 &amp; 11 Desktop Notch</span>
+              <span aria-hidden="true">·</span>
+              <span>© 2026 Nigat</span>
             </div>
-            <div className="flex flex-wrap items-center gap-5">
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5">
               <a
                 href="/simulator"
                 onClick={(e) => {
@@ -244,38 +261,32 @@ export default function App() {
                 Simulator
               </a>
               <a
-                href="/solution"
+                href="/privacy"
                 onClick={(e) => {
                   e.preventDefault();
-                  navigate('/solution');
+                  navigate('/privacy');
                 }}
-                className="hover:text-[var(--tx)] transition-colors whitespace-nowrap"
+                className={`transition-colors whitespace-nowrap ${
+                  route === '/privacy' ? 'text-[var(--tx)] font-medium' : 'hover:text-[var(--tx)]'
+                }`}
               >
-                Developer Source
+                Privacy Policy
               </a>
               <a
-                href="/checklist"
+                href="/terms"
                 onClick={(e) => {
                   e.preventDefault();
-                  navigate('/checklist');
+                  navigate('/terms');
                 }}
-                className="hover:text-[var(--tx)] transition-colors whitespace-nowrap"
+                className={`transition-colors whitespace-nowrap ${
+                  route === '/terms' ? 'text-[var(--tx)] font-medium' : 'hover:text-[var(--tx)]'
+                }`}
               >
-                Checklist
-              </a>
-              <a
-                href="/admin"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/admin');
-                }}
-                className="hover:text-[var(--at)] transition-colors whitespace-nowrap"
-              >
-                Admin
+                Terms of Use
               </a>
               <span aria-hidden="true">·</span>
               <span>Telegram: @BirukGII</span>
-            </div>
+            </nav>
           </div>
         </footer>
       </div>

@@ -19,6 +19,8 @@ const ROUTE_LABELS: Record<Exclude<AppRoute, '/'>, string> = {
   '/solution': 'Source',
   '/checklist': 'Checklist',
   '/admin': 'Admin',
+  '/privacy': 'Privacy',
+  '/terms': 'Terms',
 };
 
 const PEEK_STORAGE_KEY = 'nigat_notch_nav_peeked';

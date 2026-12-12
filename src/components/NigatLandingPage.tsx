@@ -4,7 +4,7 @@ import { formatEthiopianDate, getUpcomingHoliday, toEthiopian } from '../utils/e
 import { HeroNotchPreview } from './HeroNotchPreview';
 import { HeroParticles } from './HeroParticles';
 
-export type AppRoute = '/' | '/simulator' | '/solution' | '/checklist' | '/admin';
+export type AppRoute = '/' | '/simulator' | '/solution' | '/checklist' | '/admin' | '/privacy' | '/terms';
 
 export interface ReleaseInfo {
   version: string;
@@ -630,13 +630,13 @@ export function NigatLandingPage({
         </div>
 
         <div className="pt-2 border-t border-[var(--bd)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--mu)]">
-          <span>Looking for the C# / WPF source code or developer build script?</span>
+          <span>Want to test the notch, Ethiopian calendar, and 27 panels in your browser first?</span>
           <button
             type="button"
-            onClick={() => onNavigate('/solution')}
+            onClick={() => onNavigate('/simulator')}
             className="inline-flex items-center gap-1.5 text-[var(--tx)] hover:text-[var(--at)] font-medium whitespace-nowrap cursor-pointer"
           >
-            <span>Open Developer Source &amp; Setup Script</span>
+            <span>Open Interactive Simulator</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
