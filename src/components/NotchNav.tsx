@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FocusEvent } from 'react';
-import { ChevronDown, Download } from 'lucide-react';
+import { ChevronDown, Download, Moon, Sun } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { BrandMark } from './BrandMark';
 import type { AppRoute } from './NigatLandingPage';
@@ -8,6 +8,8 @@ interface NotchNavProps {
   currentRoute: AppRoute;
   onNavigate: (route: AppRoute, hash?: string) => void;
   onDownloadWindowsZip: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
 type LandingSection = 'Overview' | 'Features' | 'Pricing' | 'Download';
@@ -21,7 +23,13 @@ const ROUTE_LABELS: Record<Exclude<AppRoute, '/'>, string> = {
 
 const PEEK_STORAGE_KEY = 'nigat_notch_nav_peeked';
 
-export function NotchNav({ currentRoute, onNavigate, onDownloadWindowsZip }: NotchNavProps) {
+export function NotchNav({
+  currentRoute,
+  onNavigate,
+  onDownloadWindowsZip,
+  theme,
+  onToggleTheme,
+}: NotchNavProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeSection, setActiveSection] = useState<LandingSection>('Overview');
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
@@ -270,7 +278,8 @@ export function NotchNav({ currentRoute, onNavigate, onDownloadWindowsZip }: Not
           borderBottomRightRadius: isExpanded ? 22 : 18,
         }}
         transition={springTransition}
-        className={`pointer-events-auto bg-[#000000] border border-t-0 border-white/10 overflow-hidden ${
+        style={{ borderColor: 'var(--nb)' }}
+        className={`pointer-events-auto bg-[#000000] border border-t-0 overflow-hidden ${
           isMobileWidth && isExpanded ? 'max-w-sm' : 'max-w-full'
         }`}
       >
@@ -384,19 +393,35 @@ export function NotchNav({ currentRoute, onNavigate, onDownloadWindowsZip }: Not
                 </a>
               </nav>
 
-              <button
-                type="button"
-                tabIndex={isExpanded ? 0 : -1}
-                onClick={() => {
-                  clearHoverTimers();
-                  setIsExpanded(false);
-                  onDownloadWindowsZip();
-                }}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFB020] text-[#000000] text-xs font-semibold hover:bg-[#FFB020]/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB020] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download ZIP</span>
-              </button>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  tabIndex={isExpanded ? 0 : -1}
+                  onClick={() => {
+                    clearHoverTimers();
+                    setIsExpanded(false);
+                    onDownloadWindowsZip();
+                  }}
+                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFB020] text-[#1A1100] text-xs font-semibold hover:bg-[#FFB020]/90 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB020] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download ZIP</span>
+                </button>
+
+                <button
+                  type="button"
+                  tabIndex={isExpanded ? 0 : -1}
+                  onClick={onToggleTheme}
+                  aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                  className="inline-flex items-center justify-center w-[26px] h-[26px] rounded-full bg-[#1C1C1E] text-[#F5F5F7] border border-[#2A2A2E] hover:border-[#FFB020]/60 transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB020]"
+                >
+                  {theme === 'dark' ? (
+                    <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>

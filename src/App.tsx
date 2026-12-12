@@ -20,9 +20,19 @@ function resolveRoute(pathname: string): AppRoute {
 }
 
 const ENV_DOWNLOAD_URL = (import.meta.env.VITE_NIGAT_DOWNLOAD_URL as string | undefined)?.trim() || '';
+const THEME_STORAGE_KEY = 'nigat_theme';
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => resolveRoute(window.location.pathname));
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // localStorage unavailable
+    }
+    return 'dark';
+  });
   const [releaseInfo, setReleaseInfo] = useState<ReleaseInfo | null>(() =>
     ENV_DOWNLOAD_URL
       ? {
@@ -34,6 +44,19 @@ export default function App() {
       : null
   );
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // localStorage unavailable
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     const onPopState = () => {
@@ -152,22 +175,24 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[#0B0C0E] text-[#F5F5F7] flex flex-col">
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--tx)] flex flex-col">
         <NotchNav
           currentRoute={route}
           onNavigate={navigate}
           onDownloadWindowsZip={handleDownloadWindowsZip}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {/* Main Content Canvas */}
         <main className="flex-1 max-w-[1360px] w-full mx-auto px-6 pt-10 sm:pt-12 pb-8 space-y-6">
           {route !== '/' && (
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--bd)] pb-5">
               <div className="space-y-1">
-                <h1 className="text-xl font-semibold tracking-tight text-[#F5F5F7] text-balance">
+                <h1 className="text-xl font-semibold tracking-tight text-[var(--tx)] text-balance">
                   {subpageMeta[route].title}
                 </h1>
-                <p className="text-sm text-[#8E8E93]">{subpageMeta[route].subtitle}</p>
+                <p className="text-sm text-[var(--mu)]">{subpageMeta[route].subtitle}</p>
               </div>
               <a
                 href="/"
@@ -175,7 +200,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/');
                 }}
-                className="text-xs font-medium text-[#FFB020] hover:underline whitespace-nowrap shrink-0"
+                className="text-xs font-medium text-[var(--at)] hover:underline whitespace-nowrap shrink-0"
               >
                 ← Back to Website
               </a>
@@ -189,6 +214,7 @@ export default function App() {
               releaseInfo={releaseInfo}
               downloadNotice={downloadNotice}
               onDismissDownloadNotice={() => setDownloadNotice(null)}
+              theme={theme}
             />
           )}
           {route === '/simulator' && <DesktopSimulator />}
@@ -198,11 +224,11 @@ export default function App() {
         </main>
 
         {/* Quiet Footer */}
-        <footer className="border-t border-white/10 bg-[#0B0C0E]">
-          <div className="max-w-[1360px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#8E8E93]">
+        <footer className="border-t border-[var(--bd)] bg-[var(--bg)]">
+          <div className="max-w-[1360px] mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--mu)]">
             <div className="flex items-center gap-2.5">
               <BrandMark size={18} />
-              <span className="font-medium text-[#F5F5F7]">Nigat · ንጋት</span>
+              <span className="font-medium text-[var(--tx)]">Nigat · ንጋት</span>
               <span aria-hidden="true">·</span>
               <span>Windows 10 &amp; 11 Desktop Notch</span>
             </div>
@@ -213,7 +239,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/simulator');
                 }}
-                className="hover:text-[#F5F5F7] transition-colors whitespace-nowrap"
+                className="hover:text-[var(--tx)] transition-colors whitespace-nowrap"
               >
                 Simulator
               </a>
@@ -223,7 +249,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/solution');
                 }}
-                className="hover:text-[#F5F5F7] transition-colors whitespace-nowrap"
+                className="hover:text-[var(--tx)] transition-colors whitespace-nowrap"
               >
                 Developer Source
               </a>
@@ -233,7 +259,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/checklist');
                 }}
-                className="hover:text-[#F5F5F7] transition-colors whitespace-nowrap"
+                className="hover:text-[var(--tx)] transition-colors whitespace-nowrap"
               >
                 Checklist
               </a>
@@ -243,7 +269,7 @@ export default function App() {
                   e.preventDefault();
                   navigate('/admin');
                 }}
-                className="hover:text-[#FFB020] transition-colors whitespace-nowrap"
+                className="hover:text-[var(--at)] transition-colors whitespace-nowrap"
               >
                 Admin
               </a>
